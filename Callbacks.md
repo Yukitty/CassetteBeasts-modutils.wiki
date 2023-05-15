@@ -7,6 +7,7 @@ func connect_class_ready(script: Script, callback_owner: Object, callback_functi
 
 Runs a function when any Node instanced from a given script class enters the `SceneTree` for the first time.
 This is useful if multiple scenes contain instances of the same class and you want to change most or all of them.
+
 ⚠️ This callback only functions for an exact-match of the class script, not including `extends` or the resource path, and only for `Node` scripts.
 
 Example:
