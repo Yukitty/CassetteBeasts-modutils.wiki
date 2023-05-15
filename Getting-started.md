@@ -18,3 +18,8 @@ func init_content():
 * More advanced users may prefer to open the metadata.tres file in a text editor (like Notepad) and change the "ContentInfo.gd" script file path there.
 
 Now your mod is ready to access Mod Utils features!
+
+You can confirm if a mod is loaded using `DLC.has_mod("cat_modutils")`
+You can get a refrence to `ContentInfo` scripts of any mod using `DLC.mods_by_id["mod_id"]`
+
+This documentation will assume Mod Utils is loaded and available and reference it using `DLC.mods_by_id.cat_modutils`
