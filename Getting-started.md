@@ -20,6 +20,6 @@ func init_content():
 Now your mod is ready to access Mod Utils features!
 
 Some quick notes before moving on:
-* You can confirm if Mod Utils is loaded using `DLC.has_mod("cat_modutils")`
+* You can confirm if Mod Utils is loaded using `DLC.has_mod("cat_modutils", 0)`
 * You can get a refrence to the `ContentInfo` scripts of any mod using `DLC.mods_by_id["mod_id"]`
 * This documentation will assume Mod Utils is loaded and available and reference it using `DLC.mods_by_id.cat_modutils`
