@@ -13,7 +13,7 @@ This is useful if multiple scenes contain instances of the same class and you wa
 Example:
 ```GDScript
 func init_content():
-	DLC.mods_by_id.cat_modutils.callbacks.connect_class_ready(EncounterConfig, self, "_on_WarpTarget_ready")
+	DLC.mods_by_id.cat_modutils.callbacks.connect_class_ready(WarpTarget, self, "_on_WarpTarget_ready")
 
 func _on_WarpTarget_ready(scene: Node) -> void:
 	print("There's a WarpTarget named " + scene.name + " here!")
