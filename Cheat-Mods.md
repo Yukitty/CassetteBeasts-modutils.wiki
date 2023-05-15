@@ -9,5 +9,5 @@ const MODUTILS: Dictionary = {
 
 What does having a cheated save file do? Absolutely nothing! It adds a small piece of "(Cheated)" text to the speedrun timer if enabled, but _all_ mods are typically banned from speedrunning by default regardless.
 
-⚠️ Mod Utils does not currently offer a method to disable Achievements.
+⚠️ Mod Utils does not currently offer a method to disable Achievements.<br>
 ⚠️ The cheat mod flag by itself will do nothing to impact users who do not otherwise require Mod Utils.
