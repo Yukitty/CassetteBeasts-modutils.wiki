@@ -1,5 +1,7 @@
 Mod Utils contains a class patcher, allowing you to replace parts of the existing game scripts directly, using a simple comment system. If you're planning on using this feature, it's highly recommended to read through this entire page carefully, as not all of the features are obvious.
 
+This submodule of Mod Utils was contributed and documented by David.
+
 ## Setup
 A small amount of setup is required in order for the patching to take place, particularly when the mod is exported out to be used by players. 
 1. Inside your mod's `ContentInfo` script, get a reference to modutils.
@@ -9,13 +11,13 @@ A small amount of setup is required in order for the patching to take place, par
 	```
 	This can be copied verbatim.
 
-2. Get the file you want to modify by looking inside the game's extracted code, and finding its location. Duplicate this file, and put it in your mod folder. The file can even be renamed; this can help easily differentiate it from the original.
-![](https://i.imgur.com/TnnVK2m.png)
-![](https://i.imgur.com/7MvcoPp.png)
+2. Get the file you want to modify by looking inside the game's extracted code, and finding its location. Duplicate this file, and put it in your mod folder. The file can even be renamed; this can help easily differentiate it from the original.<br>
+![](https://i.imgur.com/TnnVK2m.png)<br>
+![](https://i.imgur.com/7MvcoPp.png)<br>
 Here, the file `MonsterTape.gd` is duplicated, moved to the mod folder, and renamed into `montape.gd`.
 
-3. Add the original file to the `Modified Files` array in your `metadata.tres`.
-![](https://i.imgur.com/Q9NMmCx.png)
+3. Add the original file to the `Modified Files` array in your `metadata.tres`.<br>
+![](https://i.imgur.com/Q9NMmCx.png)<br>
 Failure to do so will cause the mod to only work in the editor, as the code needs a copy of the decompiled script to be able to apply the patch.
 
 4. Apply the patch. This is done with the method `class_patch.patch(patch_path, target_path, toprint)`.
