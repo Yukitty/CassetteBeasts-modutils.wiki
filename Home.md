@@ -8,9 +8,7 @@ If you're a mod developer, Mod Utils can help you:
 * [[Add simple custom Settings toggles, sliders, and options for your Mod features|Mod Settings]]
 * [[Rewrite class source code in-place while allowing other mods to make additional changes|Class Patcher]]
 * [[Warn users that your mod is a "cheat" before marking their save file as cheated|Cheat Mods]]
-
-With more on the way! The future roadmap includes:
-* Shared hub area for accessing mod locations (new islands, NPC housing and shops, etc.)
+* [[Populate a shared hub area for accessing mod locations (new islands, NPC housing and shops, etc.)|Mod Club Station]]
 
 You are not only welcome, but entirely encouraged to make use of Mod Utils for yourself.
 Please request additional features if you have any ideas for common modding tasks that can be made easier and more co-operative.
