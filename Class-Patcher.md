@@ -1,4 +1,3 @@
-# Class Patcher
 Mod Utils contains a class patcher, allowing you to replace parts of the existing game scripts directly, using a simple comment system. If you're planning on using this feature, it's highly recommended to read through this entire page carefully, as not all of the features are obvious.
 
 ## Setup
