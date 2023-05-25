@@ -49,4 +49,29 @@ const MODUTILS: Dictionary = {
 }
 ```
 
-More information coming soon.
+Your mod may use **any** valid variable names, and any valid `ConfigFile` value types (string, int, float, bool). I only prefix my setting variables with `setting_` for clarity. The menu will automatically update the values only after the user confirms changes should be applied, save them to a `mod_settings.cfg` file in the user's save directory, and restore the values the next time the game starts.
+
+To access the value from elsewhere, you'll need a reference to your `metadata.tres` Resource.
+This may be obtained through `DLC.mods_by_id` or by loading the resource yourself from the file.
+
+These should all be equivalent, returning a reference to the same `Resource`:
+```GDScript
+var mod_from_dlc: ContentInfo = DLC.mods_by_id["your_mod_id"]
+var mod_from_preload: ContentInfo = preload("metadata.tres")
+var mod_from_load: ContentInfo = load("res://mods/your_mod_id/metadata.tres")
+```
+Note that using preload may not be possible if a circular script dependency is created.
+
+If your setting needs to immediately run a script when changed, you can use Godot's standard `setget` syntax:
+```GDScript
+var setting_with_callback: int = 0 setget _set_setting_with_callback
+
+# This setter function gets called whenever the value of setting_with_callback is changed externally.
+# It will NOT be called if the value is set within the same script file.
+func _set_setting_with_callback(value: int) -> void:
+	# The variable must be explicitly changed in the setter function when one is defined.
+	setting_with_callback = value
+	# Now you may execute whatever other changes you'd like to make as a result of the new value.
+```
+
+Reference [Godot's documentation](https://docs.godotengine.org/en/3.5/tutorials/scripting/gdscript/gdscript_basics.html#setters-getters) on this feature of GDScript for more information.
