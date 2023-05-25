@@ -27,3 +27,11 @@ func init_content():
 	var modutils: ContentInfo = DLC.mods_by_id.cat_modutils
 	modutils.world.add_modclub_npc(preload("MyShop.tscn"), modutils.world.NPCMode.SHOP)
 ```
+
+## world.add_modclub_destination
+```GDScript
+func add_modclub_destination(name: String, warp_target_scene: String, warp_target_name: String, warp_target_chunk: Vector2 = Vector2.ZERO, flags: Array = []) -> void
+```
+Calling this with the location name, scene resource path, and `WarpTarget` node name (typically `Entrance`, `EntranceWarp`, or `PlatformD`) of your custom mod maps will add them to Redkrab's list of available "adventure" destinations. You may build a custom dungeon, a friendly town, or even an entire island, and make it readily accessible this way without disrupting the vanilla game.
+
+Using Redkrab to access mod locations automatically adds a convenient "Return to Mod Club Station" button to the overworld pause menu, so that your mod may replace the pause map completely and not have to worry about adding a fast travel destination to return to vanilla locations.
