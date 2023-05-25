@@ -2,18 +2,16 @@ Sometimes, it's difficult to replace a Scene properly due to lingering reference
 
 ## callbacks.connect_class_ready
 ```GDScript
-func connect_class_ready(script: Script, callback_owner: Object, callback_function: String, callback_binds: Array = []) -> void
+func connect_class_ready(script_path: String, callback_owner: Object, callback_function: String, callback_binds: Array = []) -> void
 ```
 
 Runs a function when any Node instanced from a given script class enters the `SceneTree` for the first time.
 This is useful if multiple scenes contain instances of the same class and you want to change most or all of them.
 
-⚠️ This callback only functions for an exact-match of the class script, not including `extends` or the resource path, and only for `Node` scripts.
-
 Example:
 ```GDScript
 func init_content():
-	DLC.mods_by_id.cat_modutils.callbacks.connect_class_ready(WarpTarget, self, "_on_WarpTarget_ready")
+	DLC.mods_by_id.cat_modutils.callbacks.connect_class_ready("res://nodes/warp_region/WarpTarget.gd", self, "_on_WarpTarget_ready")
 
 func _on_WarpTarget_ready(scene: Node) -> void:
 	print("There's a WarpTarget named " + scene.name + " here!")
@@ -26,6 +24,7 @@ func connect_scene_ready(scene: String, callback_owner: Object, callback_functio
 
 Runs a function when any Node instanced from a given scene path enters the `SceneTree` for the first time.
 This is useful to change a specific `PackedScene` at a known resource path, even if another mod has taken over the path.
+⚠️ Streaming level chunks like the Overworld require special handling, and won't be detected by this callback.
 
 Example:
 ```GDScript
@@ -35,3 +34,12 @@ func init_content():
 func _on_GramophoneCafe_ready(scene: Node) -> void:
 	print("Entered the Gramophone Café!")
 ```
+
+## callbacks.connect_chunk_setup
+```GDScript
+func connect_chunk_setup(scene: String, chunk_index: Vector2, callback_owner: Object, callback_function: String, callback_binds: Array = []) -> void
+```
+
+Runs a function when a specific streaming level chunk finishes setup. Scene should be the root scene that contains the chunk, such as `"res://world/maps/Overworld.tscn"`, and chunk index should be the X and Y grid values of the chunk, such as `Vector2(3, -1)`
+
+The referenced node will be a `Chunk`, _not_ a `DesignChunk`, and may despawn and re-spawn its "`detail`" Nodes several times throughout its lifespan. This callback has not been fully tested yet, and requires intimate knowledge of the `Chunk` class, so best practices for using it are not currently known.
