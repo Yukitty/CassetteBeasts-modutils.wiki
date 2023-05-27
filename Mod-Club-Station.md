@@ -18,6 +18,16 @@ func init_content() -> void:
 ```
 Note that the `assert` function only takes effect when running from the Editor, not the Release build of the game.
 
+# Blacklisting persistence
+
+By default, Cassette Beasts will attempt to keep the current state of physics props in all maps. Normally, caves and dungeons are exempt from this behavior so that if a physics puzzle breaks, the player can simply leave the room and return to reset it. If your mod provides new dungeon-like areas to Mod Club Station, it is therefore highly recommended to add your mod folder (or dungeon sub-folder) to this blacklist as well.
+
+Example:
+```
+func init_content() -> void:
+	SceneManager.PRESERVABLE_SCENE_BLACKLIST.push_back("res://mods/your_mod_id/")
+```
+
 # The MODUTILS table
 
 To add content to Mod Club Station, you must add a `MODUTILS` Dictionary to your mod's `ContentInfo` script, or if your mod already uses one, add a new `world` section to it.
