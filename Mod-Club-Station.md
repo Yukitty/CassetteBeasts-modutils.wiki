@@ -1,37 +1,61 @@
-Mod Club Station is a new fast travel destination Magikrab will make available once any other mod uses it. In future versions Mod Club Station will provide centralized access to new mod locations (new islands, new dungeons, etc.), but in the currently released prototype it can populate itself with NPCs and NPC shops from multiple external mods with an automatic interface.
+Mod Club Station is a new fast travel destination Magikrab will make available once any other loaded mod adds content to it. Mod Club Station can host custom NPCs and maps, including custom quests, dungeons, partners, and shops, sourced from every mod that adds content to it. New locations can be accessed through a friendly new "Redkrab" NPC, who acts as the fast travel agent to exclusive Mod Club Station content.
 
-## world.NPCMode
-```GDScript
-# This enum may be subject to change in future versions.
-# Please reference it by name instead of number.
-enum NPCMode {
-	ANY_IDLE, # Standing, sitting, or walking
-	STANDING, # Standing around
-	BENCH, # Sitting on a bench
-	WALKING, # Not implemented yet, DO NOT USE.
-	SHOP, # Running a randomly selected market stall
-	SHOP_FULL, # Running a custom market stall included in the NPC scene
-}
-```
-The mode of use for NPCs added to Mod Club Station.
+Using Redkrab to access mod locations will automatically add a convenient "Return to Mod Club Station" button to the overworld pause menu, so that your mod may replace the pause map completely and not have to worry about inconveniencing the player's return to vanilla content.
 
-## world.add_modclub_npc
-```GDScript
-func add_modclub_npc(scene: PackedScene, mode: NPCMode = NPCMode.ANY_IDLE) -> void
-```
-Call this with your NPC scene to add it to Mod Club Station. The scene will be instanced and placed automatically based on the NPCMode passed to it.
+A fully featured demo mod will be uploaded soon.
+
+# Required Mod Utils version
+
+The current version of Mod Club Station was made available in Mod Utils version code 5. You can use your mod's `ContentInfo` script to test for the appropriate Mod Utils version and react accordingly.
 
 Example:
 ```GDScript
-func init_content():
-	var modutils: ContentInfo = DLC.mods_by_id.cat_modutils
-	modutils.world.add_modclub_npc(preload("MyShop.tscn"), modutils.world.NPCMode.SHOP)
+func init_content() -> void:
+	assert(DLC.has_mod("cat_modutils", 5))
+	if not DLC.has_mod("cat_modutils", 5):
+		OS.alert("Required mod dependency \"Mod Utils\" is missing or needs to be updated.", "Missing dependency!")
+		return
 ```
+Note that the `assert` function only takes effect when running from the Editor, not the Release build of the game.
 
-## world.add_modclub_destination
+# The MODUTILS table
+
+To add content to Mod Club Station, you must add a `MODUTILS` Dictionary to your mod's `ContentInfo` script, or if your mod already uses one, add a new `world` section to it.
+
+Example:
 ```GDScript
-func add_modclub_destination(name: String, warp_target_scene: String, warp_target_name: String, warp_target_chunk: Vector2 = Vector2.ZERO, flags: Array = []) -> void
+const MODUTILS = {
+	"world": {
+		"modclub_destinations": [
+			{
+				"name": "YOURMOD_REGION_NAME_DUNGEON", # Location name (translation key)
+				"warp_target_scene": "res://mods/your_mod_id/Dungeon.tscn", # Map file
+				"warp_target_chunk": Vector2(0, 0), # Streaming level chunk (Optional!)
+				"warp_target_name": "EntranceWarp", # WarpTarget Node (Optional!)
+				"flags": [], # Required flag to access (Optional!) ANY flag in this Array will enable it
+			},
+		],
+		"modclub_population": [
+			{
+				"scene": "res://mods/your_mod_id/ModClubNPC.tscn", # NPC scene path
+				"mode": "any idle", # NPC mode from enum (Optional!) See NPC Modes below
+				"chance": 1.0, # Spawn chance (Optional!) Refreshes every time the station is entered
+				"flags": [], # Required flag to spawn (Optional!) ANY flag in this Array will enable it
+			},
+		],
+	},
+}
 ```
-Calling this with the location name, scene resource path, and `WarpTarget` node name (typically `Entrance`, `EntranceWarp`, or `PlatformD`) of your custom mod maps will add them to Redkrab's list of available "adventure" destinations. You may build a custom dungeon, a friendly town, or even an entire island, and make it readily accessible this way without disrupting the vanilla game.
 
-Using Redkrab to access mod locations automatically adds a convenient "Return to Mod Club Station" button to the overworld pause menu, so that your mod may replace the pause map completely and not have to worry about adding a fast travel destination to return to vanilla locations.
+## NPC Modes
+
+Mod Club Station currently supports the following values for the `mode` value in `modclub_population` entries:
+* `"any idle"` Choose any normal (non-shop) NPC mode at random. This is the default value.
+* `"standing"` Standing around against a random wall.
+* `"bench"` Sitting on a bench.
+* `"shop"` Running a shop stall in the midway. One will be selected at random from the Harbourtown Marketplace and spawned along with this NPC. Your NPC is expected to include appropriate interaction behaviors to open the shop interface yourself.
+* `"shop full"` Running a shop stall in the midway. The stall geometry is expected to be included in the NPC's scene, and will not be spawned separately.
+
+# ConditionalLayer support
+
+If you'd like your NPCs to use complex flags like quest completion to appear or disappear as appropriate, Mod Club Station has special processing in place to handle `ConditionalLayer` nodes. Simply use any `BaseConditionalLayer`-derived Node as the scene root and instance your `HumanNPC` or `NPC` inside of it, then set up the rest of the scene as normal. When the NPC is spawned by Mod Club Station, the `ConditionalLayer` will be removed, leaving your NPC unwrapped in its place. If the `ConditionalLayer` fails, the NPC will be fully skipped and not consume any of the limited available character slots in the scene.
