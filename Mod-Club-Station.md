@@ -68,7 +68,7 @@ The destination definitions control which teleport locations show up in Redkrab'
 
 Using Redkrab to access mod locations will automatically add a convenient "Return to Mod Club Station" button to the overworld pause menu, so that your mod may replace the pause map completely and not have to worry about inconveniencing the player's return to vanilla content.
 
-# Blacklisting persistence
+## Blacklisting persistence
 
 By default, Cassette Beasts will attempt to keep the current state of physics props in all maps. Normally, caves and dungeons are exempt from this behavior so that if a physics puzzle breaks, the player can simply leave the room and return to reset it. If your mod provides new dungeon-like areas to Mod Club Station, it is therefore highly recommended to add your mod folder (or dungeon sub-folder) to this blacklist as well.
 
@@ -78,7 +78,7 @@ func init_content() -> void:
 	SceneManager.PRESERVABLE_SCENE_BLACKLIST.push_back("res://mods/your_mod_id/")
 ```
 
-# Using Redkrab to Return
+## Using Redkrab to Return
 
 In addition to the pause menu "Return to Mod Club Station" button which may be activated from anywhere, you may optionally choose to build a "Platform D" somewhere in your mod map, and spawn Redkrab there to take the player home. The specific NPC scene Mod Utils provides for this purpose is located at `res://mods/cat_modutils/world/RedkrabReturn.tscn`
 
