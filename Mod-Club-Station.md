@@ -82,4 +82,4 @@ func init_content() -> void:
 
 In addition to the pause menu "Return to Mod Club Station" button which may be activated from anywhere, you may optionally choose to build a "Platform D" somewhere in your mod map, and spawn Redkrab there to take the player home. The specific NPC scene Mod Utils provides for this purpose is located at `res://mods/cat_modutils/world/RedkrabReturn.tscn`
 
-If a "Wired Door" Node is provided in the NPC properties (it's the last property in the "Script Variables" section), the door will open when the player has selected to travel.
+If a "Wired Door" Node is provided in the NPC properties (it's the last property in the "Script Variables" section), the door will open when the player has selected to travel. Reference Mod Club Station itself or any Magikrab in the vanilla game to see how this is normally set up.
