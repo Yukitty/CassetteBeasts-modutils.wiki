@@ -17,7 +17,7 @@ Failure to do so will cause the mod to only work in the editor, as the code need
 
 4. Apply the patch. This is done with the `MODUTILS` Dictionary in your `ContentInfo` script.
 	```GDScript
-	const MODUTILS = {
+	const MODUTILS: Dictionary = {
 		"class_patch": [
 			{
 				"patch": "res://mods/My Mod/montape.gd",
