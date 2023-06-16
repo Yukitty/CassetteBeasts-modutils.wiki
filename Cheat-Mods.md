@@ -2,7 +2,7 @@ Does your mod change the balance of the game drastically, to the point where it 
 
 Any mod with this "cheat mod" flag in its `ContentInfo` script will enable an extra warning from Mod Utils when the user tries to load their save file for the first time, and then marks their save as "cheated" if they continue:
 ```GDScript
-const MODUTILS: Dictionary = {
+const MODUTILS = {
 	"cheat_mod": true,
 }
 ```
