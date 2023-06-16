@@ -1,0 +1,35 @@
+To use this feature, you will need either a GitHub account or a Pastebin account. These are well-known and impartial free public services, required here to discourage passive telemetry scraping.
+
+## External update data
+Write a JSON containing the current version code and home page URL of each of your mods by ID, following this format:
+```JSON
+{
+	"cat_modutils": {
+		"version_code": 9,
+		"mod_page": "https://github.com/Yukitty/CassetteBeasts-cat-modutils"
+	},
+	"cat_qol": {
+		"version_code": 5,
+		"mod_page": "https://github.com/Yukitty/CassetteBeasts-cat-qol"
+	}
+}
+```
+Your mod page may be a link to the mod's GitHub repository, ModWorkshop release page, GameBanana mod page, ModDB, or anywhere else you consider to be your mod's primary source. Avoid using direct download links here, as this may be confusing for users and potentially violate the rules of some upload sites, as they often make money from in page advertisements.
+
+Upload this JSON _while logged into your account_ to either [gist.github.com](https://gist.github.com/) or [pastebin.com](https://pastebin.com/) and copy the raw link to it. You may use a "secret gist" (GitHub) or "unlisted paste" (Pastebin) for this if desired.
+
+The reason an account is required, is to allow you to _edit the data_ after upload. Then, whenever you release an update to your mod, you can simply update the version code for that mod in the JSON to match, and Mod Utils will handle the rest.
+
+## MODUTILS table
+Now that your JSON is properly formatted and uploaded somewhere, we need to store the link in your mod metadata for Mod Utils to use.
+
+Simply add an entry named "updates" to a global Dictionary named MODUTILS in your mod's ContentInfo script, and give it the raw link to your JSON.
+
+If you're using Gist, make sure you manually remove the version hash after "raw/" in the URL so that the file updates correctly when changed.
+
+Example:
+```GDScript
+const MODUTILS = {
+	"updates": "https://gist.githubusercontent.com/Yukitty/f113b1e2c11faad763a47ebc0a867643/raw/updates.json"
+}
+```
