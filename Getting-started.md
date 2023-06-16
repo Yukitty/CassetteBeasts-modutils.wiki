@@ -9,6 +9,9 @@ You may name it whatever makes sense to you, I prefer "mod.gd"
 ```GDScript
 extends ContentInfo
 
+const MODUTILS = {
+}
+
 func init_content():
 	pass
 ```
