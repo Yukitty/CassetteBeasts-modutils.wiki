@@ -9,10 +9,10 @@ You may name it whatever makes sense to you, I prefer "mod.gd"
 ```GDScript
 extends ContentInfo
 
-const MODUTILS = {
+const MODUTILS: Dictionary = {
 }
 
-func init_content():
+func init_content() -> void:
 	pass
 ```
 
