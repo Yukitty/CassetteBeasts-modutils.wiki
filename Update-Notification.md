@@ -27,6 +27,8 @@ Simply add an entry named "updates" to the `MODUTILS` Dictionary in your mod's `
 
 ⚠️ If you're using Gist, make sure you manually remove the version hash after "raw" in the URL so that the file updates correctly when changed.
 
+As a bonus, if multiple mods provide the same URL, Mod Utils will know to only download the file once and apply the update data to all of them. This can be _much_ faster when using many mods by the same author, so try to combine your update data as much as possible.
+
 Example:
 ```GDScript
 const MODUTILS = {
