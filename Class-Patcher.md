@@ -1,15 +1,10 @@
-Mod Utils contains a class patcher, allowing you to replace parts of the existing game scripts directly, using a simple comment system. If you're planning on using this feature, it's highly recommended to read through this entire page carefully, as not all of the features are obvious.
-
 This submodule of Mod Utils was contributed and documented by David.
+
+Mod Utils contains a class patcher, allowing you to replace parts of the existing game scripts directly, using a simple comment system. If you're planning on using this feature, it's highly recommended to read through this entire page carefully, as not all of the features are obvious.
 
 ## Setup
 A small amount of setup is required in order for the patching to take place, particularly when the mod is exported out to be used by players. 
-1. Inside your mod's `ContentInfo` script, get a reference to modutils.
-	```
-	func init_content() -> void:
-		var modutils: ContentInfo = DLC.mods_by_id["cat_modutils"]
-	```
-	This can be copied verbatim.
+1. Follow [[Getting started]] to set up your mod's `ContentInfo` script.
 
 2. Get the file you want to modify by looking inside the game's extracted code, and finding its location. Duplicate this file, and put it in your mod folder. The file can even be renamed; this can help easily differentiate it from the original.<br>
 ![](https://i.imgur.com/TnnVK2m.png)<br>
@@ -20,14 +15,18 @@ Here, the file `MonsterTape.gd` is duplicated, moved to the mod folder, and rena
 ![](https://i.imgur.com/Q9NMmCx.png)<br>
 Failure to do so will cause the mod to only work in the editor, as the code needs a copy of the decompiled script to be able to apply the patch.
 
-4. Apply the patch. This is done with the method `class_patch.patch(patch_path, target_path, toprint)`.
+4. Apply the patch. This is done with the `MODUTILS` Dictionary in your `ContentInfo` script.
+	```GDScript
+	const MODUTILS = {
+		"class_patch": [
+			{
+				"patch": "res://mods/My Mod/montape.gd",
+				"target": "res://data/MonsterTape.gd",
+			},
+		],
+	}
 	```
-	func init_content() -> void:
-		var modutils: ContentInfo = DLC.mods_by_id["cat_modutils"]
-		modutils.class_patch.patch("res://mods/My Mod/montape.gd", "res://data/MonsterTape.gd", true)
-	```
-	The first argument is the file you will modify; the **patch**. The second argument is the file that will be modified by the patch; the **target**.
-	The third argument is optional, and is mostly to help guide along; if set to true, the final code will be printed to the console, allowing you to see if your patching commands properly worked. Leave it at true at the beginning, and set it to false once you're satisfied with the result.
+	The "patch" is your annotated script which will be applied. The "target" is the original script which will be modified.
 5. Start applying the patch commands inside your patch file, seen in the next section. If you need to add more files that will need to be patched, simply jump back to 2.
 
 ## Patching Commands
