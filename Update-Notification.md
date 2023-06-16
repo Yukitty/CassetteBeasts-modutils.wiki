@@ -23,9 +23,9 @@ The reason an account is required, is to allow you to _edit the data_ after uplo
 ## MODUTILS table
 Now that your JSON is properly formatted and uploaded somewhere, we need to store the URL in your mod metadata for Mod Utils to use. As long as you are using one of the whitelisted services and everything is formatted correctly, this should "just work" and Mod Utils will do all of the heavy lifting for you when it is loaded.
 
-Simply add an entry named "updates" to a global Dictionary named MODUTILS in your mod's ContentInfo script, and give it the raw link to your JSON.
+Simply add an entry named "updates" to the `MODUTILS` Dictionary in your mod's `ContentInfo` script, and set it to the raw link to your JSON as a `String`.<br>Read [[Getting started]] for a step-by-step guide to set up your `ContentInfo` script.
 
-If you're using Gist, make sure you manually remove the version hash after "raw" in the URL so that the file updates correctly when changed.
+⚠️ If you're using Gist, make sure you manually remove the version hash after "raw" in the URL so that the file updates correctly when changed.
 
 Example:
 ```GDScript
