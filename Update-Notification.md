@@ -31,7 +31,7 @@ As a bonus, if multiple mods provide the same URL, Mod Utils will know to only d
 
 Example:
 ```GDScript
-const MODUTILS = {
+const MODUTILS: Dictionary = {
 	"updates": "https://gist.githubusercontent.com/Yukitty/f113b1e2c11faad763a47ebc0a867643/raw/updates.json",
 }
 ```
