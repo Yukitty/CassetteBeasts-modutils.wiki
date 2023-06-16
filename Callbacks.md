@@ -23,7 +23,7 @@ func connect_scene_ready(scene: String, callback_owner: Object, callback_functio
 ```
 
 Runs a function when any Node instanced from a given scene path enters the `SceneTree` for the first time.
-This is useful to change a specific `PackedScene` at a known resource path, even if another mod has taken over the path.
+This is useful to change a specific `PackedScene` at a known resource path, even if another mod has taken over the path, and may alleviate chain-loading compatibility issues where loading a `PackedScene` to replace it will cause its dependent `Resources` to load before other mods have a chance to replace them as well.
 Note that `connect_scene_ready` may be used for _any_ scene that gets instanced, such as individual NPCs, objects, or UI elements.
 
 ⚠️ Streaming level chunks like the Overworld require special handling, and won't be detected by this callback.
